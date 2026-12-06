@@ -10,7 +10,7 @@ related_publications: true
 
 ### Listen to the stimuli
 
-Each stimulus is a resynthesized /di/ syllable (250&nbsp;ms, 75&nbsp;dB) with a steady-state fundamental frequency (F0) of 150&nbsp;Hz. In the **target tones**, the F0 at syllable onset is perturbed by ±10 to ±40&nbsp;Hz and returns to the steady state over a transition lasting 20–140&nbsp;ms; flat targets stay at 150&nbsp;Hz throughout. Participants are asked to match the **start** of the target using a slider whose positions play flat **response tones** from 100 to 200&nbsp;Hz in 5&nbsp;Hz steps. On every adjustment the target is replayed, followed by the updated response tone. (Catch trials are on-screen instruction checks — e.g. "set the slider to the left-most tick" — and involve no special audio.)
+Each stimulus is a resynthesized /ti/ syllable (250&nbsp;ms, 75&nbsp;dB) with a steady-state fundamental frequency (F0) of 150&nbsp;Hz. In the **target tones**, the F0 at syllable onset is perturbed by ±10 to ±40&nbsp;Hz and returns to the steady state over a transition lasting 20 to 140&nbsp;ms; flat targets stay at 150&nbsp;Hz throughout. The slider works like a **pitch ruler**: its positions play flat **response tones** in equal 5&nbsp;Hz steps from 100 to 200&nbsp;Hz, and participants slide along it until the tone matches where the **start** of the target seems to be. On every adjustment the target is replayed, followed by the updated response tone. (Catch trials are on-screen instruction checks, e.g. "set the slider to the left-most tick", and involve no special audio.)
 
 The full set comprises 63 target tokens (±10/20/30/40&nbsp;Hz × 7 transition times, plus flat tokens) and 21 response tones. The examples below span the corners of that design.
 
@@ -22,7 +22,7 @@ The full set comprises 63 target tokens (±10/20/30/40&nbsp;Hz × 7 transition t
   </thead>
   <tbody>
     <tr>
-      <td>Flat (no perturbation)</td><td>150 Hz</td><td>&mdash;</td>
+      <td>Flat (no perturbation)</td><td>150 Hz</td><td>none</td>
       <td><svg viewBox="0 0 120 40" width="120" height="40" aria-label="Flat F0 at 150 Hz"><line x1="0" y1="20" x2="120" y2="20" stroke="#999" stroke-dasharray="3 3" stroke-width="1"/><path d="M0,20 L120,20" fill="none" stroke="#EC7939" stroke-width="2.5"/></svg></td>
       <td><audio controls preload="none" style="width:230px; height:32px;" src="{{ '/assets/audio/stimuli/07_di_150hz_75db_250ff-000-100.wav' | relative_url }}"></audio></td>
     </tr>
@@ -59,11 +59,11 @@ The full set comprises 63 target tokens (±10/20/30/40&nbsp;Hz × 7 transition t
   </tbody>
 </table>
 
-<small>Trajectory sketches are schematic (time 0–250&nbsp;ms, F0 axis 100–200&nbsp;Hz; dashed line = 150&nbsp;Hz steady state), not measured contours.</small>
+<small>Trajectory sketches are schematic (time 0 to 250&nbsp;ms, F0 axis 100 to 200&nbsp;Hz; dashed line = 150&nbsp;Hz steady state), not measured contours.</small>
 
 #### Response tones
 
-Flat /di/ tokens played by the slider; the full bank runs from 100 to 200&nbsp;Hz in 5&nbsp;Hz steps.
+Flat /ti/ tokens played by the slider; the full bank runs from 100 to 200&nbsp;Hz in 5&nbsp;Hz steps.
 
 <table class="table" style="vertical-align: middle;">
   <thead>
@@ -88,9 +88,47 @@ Flat /di/ tokens played by the slider; the full bank runs from 100 to 200&nbsp;H
   </tbody>
 </table>
 
+You can also run along the pitch ruler yourself. Drag the slider (or use the arrow keys) to hear the flat tone at each position. It starts at 150&nbsp;Hz, the same position participants start from. (In the experiment, every adjustment also replays the target before the response tone.)
+
+<div style="display:flex; align-items:center; gap:0.75rem; max-width:480px; margin:0.5rem 0;">
+  <span style="white-space:nowrap;">100 Hz</span>
+  <input id="mt-rsp-slider" type="range" min="100" max="200" step="5" value="150" list="mt-rsp-ticks" style="flex:1; accent-color:#7153A1;" aria-label="Response tone frequency in Hz">
+  <span style="white-space:nowrap;">200 Hz</span>
+</div>
+<datalist id="mt-rsp-ticks">
+  <option value="100"></option><option value="105"></option><option value="110"></option><option value="115"></option><option value="120"></option><option value="125"></option><option value="130"></option><option value="135"></option><option value="140"></option><option value="145"></option><option value="150"></option><option value="155"></option><option value="160"></option><option value="165"></option><option value="170"></option><option value="175"></option><option value="180"></option><option value="185"></option><option value="190"></option><option value="195"></option><option value="200"></option>
+</datalist>
+<p>Current position: <strong id="mt-rsp-value" style="color:#7153A1;">150 Hz</strong></p>
+<audio id="mt-rsp-player" preload="none"></audio>
+<script>
+  (function () {
+    var slider = document.getElementById('mt-rsp-slider');
+    var label = document.getElementById('mt-rsp-value');
+    var player = document.getElementById('mt-rsp-player');
+    if (!slider || !label || !player) return;
+    var base = "{{ '/assets/audio/stimuli/' | relative_url }}";
+    var timer = null;
+    function play() {
+      player.pause();
+      player.src = base + 'di_' + slider.value + 'hz_75db_250ff.wav';
+      player.play().catch(function () {});
+    }
+    slider.addEventListener('input', function () {
+      label.textContent = slider.value + ' Hz';
+      clearTimeout(timer);
+      timer = setTimeout(play, 120);
+    });
+    slider.addEventListener('change', function () {
+      label.textContent = slider.value + ' Hz';
+      clearTimeout(timer);
+      play();
+    });
+  })();
+</script>
+
 #### Hear one trial as participants do
 
-A trial opens with the target tone, followed by the response tone at the slider's current position. The demo below plays the &minus;40&nbsp;Hz / 140&nbsp;ms target, then the response tone at the slider's starting position (150&nbsp;Hz) — the first thing a participant hears on such a trial.
+A trial opens with the target tone, followed by the response tone at the slider's current position. The demo below plays the &minus;40&nbsp;Hz / 140&nbsp;ms target, then the response tone at the slider's starting position (150&nbsp;Hz), which is the first thing a participant hears on such a trial.
 
 <p>
   <button id="mt-demo-btn" type="button" style="font-size:1rem; padding:0.5rem 1.5rem; border-radius:999px; border:2px solid #EC7939; background:#EC7939; color:#FFF7EE; cursor:pointer;">&#9654;&nbsp; Play target, then response</button>
