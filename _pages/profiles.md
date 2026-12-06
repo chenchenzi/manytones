@@ -97,4 +97,10 @@ profiles:
     image_circular: true # crops the image to make it circular
     more_info: >
       <p><a href="https://bsky.app/profile/giulioseverijnen.bsky.social" target="_blank"><i class="fab fa-bluesky"></i> </a></p>
+
+  - align: right
+    image: parisa.jpg
+    content: about_parisa.md
+    image_circular: true # crops the image to make it circular
+    more_info: >
 ---
